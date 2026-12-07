@@ -2,124 +2,313 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amicale des élèves | Source des Sciences</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      color: #17243b;
-    }
-    header {
-      background: #102747;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    header h2 { font-size: 20px; }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: white; text-decoration: none; font-size: 14px; }
-    .hero {
-      background: #173c68;
-      color: white;
-      padding: 85px 7%;
-      text-align: center;
-    }
-    .hero h1 { font-size: 36px; margin-bottom: 18px; }
-    .hero p { font-size: 17px; line-height: 1.7; max-width: 650px; margin: auto; }
-    main { max-width: 1100px; margin: auto; padding: 45px 20px; }
-    .section-title { margin-bottom: 22px; font-size: 25px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-bottom: 45px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 14px #14243b12;
-    }
-    .card h3 { margin-bottom: 12px; color: #173c68; }
-    .card p { color: #667085; line-height: 1.6; font-size: 14px; }
-    footer {
-      background: #102747;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      font-size: 13px;
-    }
-    @media(max-width: 600px) {
-      .hero h1 { font-size: 27px; }
-      header { justify-content: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amicale des élèves | EPSDS</title>
+<style>
+:root {
+  --green: #078c4b;
+  --dark: #111b17;
+  --light: #f5f8f6;
+  --white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+header {
+  background: white;
+  padding: 14px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 12px #0000000c;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+.brand h2 { font-size: 16px; }
+.brand p {
+  font-size: 11px;
+  color: #68736c;
+  margin-top: 4px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+nav a {
+  text-decoration: none;
+  color: #27332c;
+  font-size: 13px;
+  font-weight: bold;
+}
+nav a:hover { color: var(--green); }
+.hero {
+  background: linear-gradient(120deg, #10251a, #078c4b);
+  color: white;
+  padding: 90px 8%;
+  text-align: left;
+}
+.hero-content { max-width: 850px; }
+.tag {
+  display: inline-block;
+  border: 1px solid #ffffff70;
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero p {
+  color: #e2eee6;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 620px;
+}
+.hero-button {
+  display: inline-block;
+  margin-top: 30px;
+  background: white;
+  color: var(--green);
+  padding: 14px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 60px 22px;
+}
+.section-head { margin-bottom: 25px; }
+.section-head span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.section-head h2 {
+  font-size: 28px;
+  margin-top: 9px;
+}
+.section-head p {
+  color: #69756e;
+  margin-top: 9px;
+  line-height: 1.6;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 65px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #e7eee9;
+  transition: transform .2s;
+}
+.card:hover { transform: translateY(-4px); }
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+.card h3 { font-size: 18px; margin-bottom: 12px; }
+.card p {
+  color: #6b756e;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.card a {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+.about {
+  background: #e9f4ed;
+  border-radius: 15px;
+  padding: 35px;
+  margin-bottom: 65px;
+}
+.about h2 { margin-bottom: 15px; }
+.about p {
+  line-height: 1.8;
+  color: #526158;
+  max-width: 750px;
+}
+footer {
+  background: #111b17;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+footer p {
+  color: #bdc9c1;
+  font-size: 13px;
+  margin-top: 10px;
+}
+@media(max-width: 650px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 13px; }
+  .hero { padding: 65px 7%; }
+  .about { padding: 25px; }
+}
+</style>
 </head>
 <body>
 
 <header>
-  <h2>AMICALE DES ÉLÈVES</h2>
+  <div class="brand">
+    <img src="logo.png" alt="Logo de Source des Sciences">
+    <div>
+      <h2>AMICALE DES ÉLÈVES</h2>
+      <p>École privée Source des Sciences</p>
+    </div>
+  </div>
   <nav>
     <a href="#accueil">Accueil</a>
     <a href="#actualites">Actualités</a>
     <a href="#activites">Activités</a>
     <a href="#tournoi">Tournoi</a>
+    <a href="#affiches">Affiches</a>
     <a href="#suggestions">Suggestions</a>
   </nav>
 </header>
 
 <section class="hero" id="accueil">
-  <h1>Bienvenue sur le site de l'Amicale</h1>
-  <p>
-    Amicale des élèves de l'école privée Source des Sciences.
-    Un espace dédié aux projets, aux activités et à la vie scolaire.
-  </p>
+  <div class="hero-content">
+    <span class="tag">SOURCE DES SCIENCES · VIE SCOLAIRE</span>
+    <h1>Ensemble, faisons vivre notre établissement.</h1>
+    <p>
+      Bienvenue sur la plateforme officielle de l'Amicale des élèves
+      de l'école privée Source des Sciences. Retrouvez nos projets,
+      nos activités, nos actualités et les initiatives des élèves.
+    </p>
+    <a class="hero-button" href="#activites">Découvrir nos activités →</a>
+  </div>
 </section>
 
 <main>
-  <h2 class="section-title" id="actualites">Actualités</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Les nouvelles de l'Amicale</h3>
-      <p>Retrouvez ici les dernières informations concernant notre établissement et nos projets.</p>
-    </div>
-  </div>
 
-  <h2 class="section-title" id="activites">Activités</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Nos activités</h3>
-      <p>Découvrez les activités organisées par l'Amicale et leurs galeries photos.</p>
+  <section id="actualites">
+    <div class="section-head">
+      <span>Restez informés</span>
+      <h2>Actualités de l'Amicale</h2>
+      <p>Découvrez les informations et les nouveautés de notre organisation.</p>
     </div>
-  </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">📰</div>
+        <h3>Nos actualités</h3>
+        <p>Retrouvez ici les dernières nouvelles et annonces de l'Amicale.</p>
+      </article>
+    </div>
+  </section>
 
-  <h2 class="section-title" id="tournoi">Tournoi de football</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Le tournoi</h3>
-      <p>Retrouvez les équipes, les rencontres et les résultats du tournoi.</p>
+  <section id="activites">
+    <div class="section-head">
+      <span>La vie scolaire</span>
+      <h2>Nos activités</h2>
+      <p>Découvrez les événements organisés par l'Amicale et leurs souvenirs en images.</p>
     </div>
-  </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Événements et activités</h3>
+        <p>Consultez les présentations, les comptes rendus et les galeries photos de nos activités.</p>
+      </article>
+    </div>
+  </section>
 
-  <h2 class="section-title" id="suggestions">Suggestions</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Votre avis compte</h3>
-      <p>Un espace sera disponible pour envoyer vos idées et propositions à l'Amicale.</p>
+  <section id="tournoi">
+    <div class="section-head">
+      <span>Esprit sportif</span>
+      <h2>Tournoi de football</h2>
+      <p>Suivez les équipes, les rencontres et les résultats de notre tournoi.</p>
     </div>
-  </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">⚽</div>
+        <h3>Le tournoi de l'Amicale</h3>
+        <p>Les informations et les résultats seront publiés ici au fur et à mesure de la compétition.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="affiches">
+    <div class="section-head">
+      <span>Communication</span>
+      <h2>Nos affiches</h2>
+      <p>Retrouvez les affiches officielles de nos événements et annonces.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🖼️</div>
+        <h3>Bibliothèque d'affiches</h3>
+        <p>Consultez et téléchargez les affiches publiées par l'Amicale.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="suggestions">
+    <div class="section-head">
+      <span>Votre participation</span>
+      <h2>Suggestions et propositions</h2>
+      <p>Les idées des élèves contribuent à améliorer la vie de notre établissement.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">💡</div>
+        <h3>Votre avis compte</h3>
+        <p>Un espace permettra à chaque élève de transmettre ses idées et propositions à l'Amicale.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>À propos de notre Amicale</h2>
+    <p>
+      L'Amicale des élèves de l'école privée Source des Sciences
+      est une organisation qui œuvre pour encourager la participation,
+      la solidarité, les initiatives et l'épanouissement des élèves
+      à travers différents projets et activités.
+    </p>
+  </section>
+
 </main>
 
 <footer>
-  Amicale des élèves de l'école privée Source des Sciences
+  <h3>AMICALE DES ÉLÈVES</h3>
+  <p>École privée Source des Sciences</p>
+  <p>Ensemble pour une vie scolaire plus dynamique.</p>
+  <p>© 2026 · Tous droits réservés</p>
 </footer>
 
 </body>
 </html>
+
+
